@@ -70,6 +70,7 @@ gsui-sample-info {
 		gap: .7ch;
 	}
 }
+gsui-sample-bpm,
 gsui-sample-format {
 	padding: 0 4px;
 	border-radius: 4px;
@@ -78,6 +79,15 @@ gsui-sample-format {
 	text-transform: uppercase;
 	background-color: #fff;
 	opacity: .5;
+
+	&:empty {
+		display: none;
+	}
+}
+gsui-sample-bpm::after {
+	content: "bpm";
+	font-size: 10px;
+	opacity: .75;
 }
 gsui-sample-body {
 	position: relative;

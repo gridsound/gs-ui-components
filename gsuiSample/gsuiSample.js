@@ -7,6 +7,7 @@ class gsuiSample extends gsui0ne {
 	#currentTiming = false;
 	#promises = new Map( [
 		[ "rename", ( _id, name ) => Promise.resolve( name ) ],
+		[ "editbpm", ( _id, bpm ) => Promise.resolve( bpm ) ],
 		[ "delete", () => Promise.resolve() ],
 	] );
 
@@ -26,6 +27,7 @@ class gsuiSample extends gsui0ne {
 						$.$elem( "gsui-button", { "data-prop": "stop", icon: "stop", model: "submit", disabled: true } ),
 					),
 					$.$elem( "gsui-sample-name", { class: "gsui-ellipsis" } ),
+					$.$elem( "gsui-sample-bpm" ),
 					$.$elem( "gsui-sample-format" ),
 					$.$elem( "gsui-sample-info", null,
 						$.$elem( "gsui-sample-duration" ),
@@ -35,6 +37,7 @@ class gsuiSample extends gsui0ne {
 				),
 				$.$elem( "gsui-dropdown", { id: popId, clicknclose: true },
 					$.$elem( "gsui-dropdown-option", { value: "rename",     icon: "pen",         name: GSTX.$rename               } ),
+					$.$elem( "gsui-dropdown-option", { value: "editbpm",    icon: "pen",         name: GSTX.$editBPM              } ),
 					$.$elem( "gsui-dropdown-option", { value: "edit",       icon: "square-dash", name: GSTX.$editTrim             } ),
 					$.$elem( "gsui-dropdown-option", { value: "download",   icon: "download",    name: GSTX.$download             } ),
 					$.$elem( "gsui-dropdown-option", { value: "convertmp3", icon: "file-mp3",    name: GSTX.$convertToMP3         } ),
@@ -56,8 +59,9 @@ class gsuiSample extends gsui0ne {
 			$elements: {
 				$name: "gsui-sample-name",
 				$infoDur: "gsui-sample-duration",
-				$infoFormat: "gsui-sample-format",
+				$infoBPM: "gsui-sample-bpm",
 				$infoSize: "gsui-sample-size",
+				$infoFormat: "gsui-sample-format",
 				$slider: "gsui-sample-slider",
 				$cursor: "gsui-sample-cursor",
 				$head: "gsui-sample-head",
@@ -90,6 +94,7 @@ class gsuiSample extends gsui0ne {
 					case "edit": this.#clickEdit(); break;
 					case "rename": this.#clickRename(); break;
 					case "delete": this.#clickDelete(); break;
+					case "editbpm": this.#clickEditBPM(); break;
 					case "download": this.#clickDownload(); break;
 					case "clonemp3": this.#clickCloneMP3(); break;
 					case "convertmp3": this.#clickConvertMP3(); break;
@@ -102,7 +107,7 @@ class gsuiSample extends gsui0ne {
 
 	// .........................................................................
 	static get observedAttributes() {
-		return [ "hash", "order", "name", "format", "size", "duration", "editing" ];
+		return [ "hash", "order", "name", "format", "size", "bpm", "duration", "editing" ];
 		// + "playing", "paused"
 	}
 	$attributeChanged( prop, val ) {
@@ -111,6 +116,7 @@ class gsuiSample extends gsui0ne {
 			case "order": this.$css( "order", val ); break;
 			case "name": this.$elements.$name.$text( val ); break;
 			case "size": this.$elements.$infoSize.$text( GSUmathFloatHuman( +val ) ); break;
+			case "bpm": this.$elements.$infoBPM.$text( +val || "" ); break;
 			case "duration": this.$elements.$infoDur.$text( `${ val } ${ GSTX.$unitSecondSec }` ); break;
 			case "format":
 				this.$elements.$infoFormat.$text( val );
@@ -246,8 +252,9 @@ class gsuiSample extends gsui0ne {
 		this.$focus();
 	}
 	#dblclick( e ) {
-		if ( $.$tag( e.target ) === "gsui-sample-name" ) {
-			this.#clickRename();
+		switch ( $.$tag( e.target ) ) {
+			case "gsui-sample-name": this.#clickRename(); break;
+			case "gsui-sample-bpm": this.#clickEditBPM(); break;
 		}
 	}
 	#clickPlay() {
@@ -287,6 +294,19 @@ class gsuiSample extends gsui0ne {
 	}
 	#clickConvertMP3() {
 		this.$dispatch( GSEV_SAMPLE_CONVERTMP3, this.$dataId(), this.#calcURL() );
+	}
+	#clickEditBPM() {
+		this.$elements.$menuBtn.$loading( true );
+		return $popup.$prompt( GSTX.$samplesEditBPM, "", this.$getAttr( "bpm" ) )
+			.then( bpm => {
+				if ( bpm === this.$getAttr( "bpm" ) ) {
+					throw "";
+				}
+				return +bpm || 0;
+			} )
+			.then( bpm => this.#promises.get( "editbpm" )( this.$dataId(), bpm ) )
+			.then( bpm => this.$setAttr( "bpm", bpm ) )
+			.finally( () => this.$elements.$menuBtn.$loading( false ) );
 	}
 	#clickEdit() {
 		this.$elements.$menuBtn.$loading( true );
