@@ -134,7 +134,7 @@ class gsuiWaveform extends gsui0ne {
 			min = gsuiWaveform.#calcSmp( min, h );
 			max = gsuiWaveform.#calcSmp( max, h );
 			arrA.push( `${ x } ${ max }` );
-			arrB.push( `${ x } ${ GSUmathApprox( min, max, h / 200 ) ? max - h / 200 : min }` );
+			arrB.push( `${ x } ${ gsuiWaveform.#round( GSUmathApprox( min, max, h / 200 ) ? max - h / 200 : min ) }` );
 		}
 		return arrA.concat( arrB.reverse() );
 	}
@@ -149,7 +149,7 @@ class gsuiWaveform extends gsui0ne {
 			const y = gsuiWaveform.#calcSmp( data[ i ], h );
 
 			arrA.push( `${ x } ${ y }` );
-			arrB.push( `${ x } ${ y - h / 200 }` );
+			arrB.push( `${ x } ${ gsuiWaveform.#round( y - h / 200 ) }` );
 		}
 		return arrA.concat( arrB.reverse() );
 	}
