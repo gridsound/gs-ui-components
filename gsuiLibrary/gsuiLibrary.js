@@ -114,11 +114,14 @@ class gsuiLibrary extends gsui0ne {
 		const el = lib.map( smp => {
 			return GSUisStr( smp )
 				? ( lastSep = $( $.$getTemplate( "gsui-library-sep", smp ) ) )
-				: $( $.$getTemplate( "gsui-library-sample", {
-					$id: smp[ 0 ],
-					$data: smp[ 1 ],
-					$name: smp[ 2 ] || smp[ 0 ],
-				} ) ).$setAttr( "favorite", this.#idFavs.has( smp[ 0 ] ) );
+				: $( $.$getTemplate( "gsui-library-sample", smp[ 2 ], smp[ 3 ] ) ).$setAttr( {
+					"data-id": smp[ 0 ],
+					"data-tooltip": smp[ 4 ] || smp[ 0 ],
+					name: smp[ 4 ] || smp[ 0 ],
+					expanded: true,
+					duration: smp[ 1 ],
+					favorite: this.#idFavs.has( smp[ 0 ] ),
+				} );
 		} );
 
 		this.$elements.$body.$append( ...el );

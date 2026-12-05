@@ -144,6 +144,9 @@ gsui-library-sample {
 		gsui-library-sample[ favorite ]:hover & {
 			opacity: .6;
 		}
+		path {
+			opacity: .5;
+		}
 	}
 }
 @keyframes gsui-library-sample-loading-anim {

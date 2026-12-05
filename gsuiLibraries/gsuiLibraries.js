@@ -5,7 +5,6 @@ class gsuiLibraries extends gsui0ne {
 		const ph = {
 			default: GSTX.$loading,
 			cloud: GSTX.$libraries_cloudPlaceh,
-			local: GSTX.$libraries_localPlaceh,
 		};
 
 		super( {
