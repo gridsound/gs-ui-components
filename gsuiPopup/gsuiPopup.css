@@ -36,6 +36,10 @@ gsui-popup {
 	padding: 10px;
 	font-size: 16px;
 	background-color: var( --gsuiPopup-header-bg );
+
+	&:first-letter {
+		text-transform: uppercase;
+	}
 }
 .gsuiPopup-body {
 	display: flex;

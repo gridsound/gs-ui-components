@@ -12,9 +12,9 @@
 </div>
 
 <script>
-$( "gsui-button[text='alert']"   ).$onclick( () => $popup.$alert(   "Error 2025", "Should reboot everything!"           ).then( lg.bind( null, "$popup.$alert"   ) ) );
-$( "gsui-button[text='confirm']" ).$onclick( () => $popup.$confirm( "Error 2025", "Should we reboot the system?"        ).then( lg.bind( null, "$popup.$confirm" ) ) );
-$( "gsui-button[text='prompt']"  ).$onclick( () => $popup.$prompt(  "Error 2025", "Name the new report:", "Lorem ipsum" ).then( lg.bind( null, "$popup.$prompt"  ) ) );
+$( "gsui-button[text='alert']"   ).$onclick( () => $popup.$alert(   "error 2025", "Should reboot everything!"           ).then( lg.bind( null, "$popup.$alert"   ) ) );
+$( "gsui-button[text='confirm']" ).$onclick( () => $popup.$confirm( "error 2025", "Should we reboot the system?"        ).then( lg.bind( null, "$popup.$confirm" ) ) );
+$( "gsui-button[text='prompt']"  ).$onclick( () => $popup.$prompt(  "error 2025", "Name the new report:", "Lorem ipsum" ).then( lg.bind( null, "$popup.$prompt"  ) ) );
 
 const customContent =
 	$.$elem( "fieldset", { style: "display:flex; flex-direction:column; gap:6px" },
