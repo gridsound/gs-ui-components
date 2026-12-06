@@ -40,6 +40,7 @@ const GSTXall = GSUdeepFreeze( {
 		$searchDots:   "search…",
 		$convertToMP3: "convert to MP3",
 		$startingDots: "starting…",
+		$fileDropping: "file dropping",
 		$newSelection: "New selection",
 		$cancelSelection: "Cancel selection",
 		$cutSelectedAudio: "Cut the selected audio",
@@ -163,6 +164,7 @@ const GSTXall = GSUdeepFreeze( {
 		$profile_unfollow: "Unfollow",
 		// .....................................................................
 		$about_gridsound: "GridSound is a <b>work-in-progress</b> free browser-based digital audio workstation, <a https://github.com/gridsound/daw/wiki/about>credits</a>.<br/><br/>Follow us ❤️",
+		$about_noFileDropping: "File dropping is a feature that is temporarily disabled from the DAW.<br/><a https://github.com/gridsound/daw/wiki/how-to-use-your-own-samples>How to use your own samples?</a>",
 		// .....................................................................
 		$daw_gain:        "Main app <b>volume</b> (this will not affect the rendering)",
 		$daw_focus:       "Switch <b>focus</b> between the composition and piano windows",
@@ -329,6 +331,7 @@ const GSTXall = GSUdeepFreeze( {
 		$searchDots:   "chercher…",
 		$convertToMP3: "convertir en MP3",
 		$startingDots: "Démarrage…",
+		$fileDropping: "dépôt de fichiers",
 		$newSelection: "Nouvelle selection",
 		$cancelSelection: "Annuler la selection",
 		$cutSelectedAudio: "Supprimer l'audio sélectionné",
@@ -452,6 +455,7 @@ const GSTXall = GSUdeepFreeze( {
 		$profile_unfollow: "Se désabonner",
 		// .....................................................................
 		$about_gridsound: "GridSound est une station audionumérique dans le navigateur, le projet est encore <b>en-construction</b>, <a https://github.com/gridsound/daw/wiki/about>crédits</a>.<br/><br/>Suivez-nous ❤️",
+		$about_noFileDropping: "Le dépôt de fichiers est une fonctionnalité temporairement désactivée dans le DAW.<br/><a https://github.com/gridsound/daw/wiki/how-to-use-your-own-samples>Comment utiliser vos propres samples?</a>",
 		// .....................................................................
 		$daw_gain:        "<b>Volume</b> principal de l'application (n'affecte pas le rendu)",
 		$daw_focus:       "Basculer le <b>focus</b> entre la composition et le piano",
