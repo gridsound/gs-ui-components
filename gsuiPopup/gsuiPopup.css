@@ -67,6 +67,7 @@ gsui-popup {
 }
 
 /* .......................................................................... */
+.gsuiPopup-message,
 .gsuiPopup-content {
 	a {
 		color: #9df;
@@ -74,6 +75,8 @@ gsui-popup {
 	a:not( gsui-com-userlink a ):hover {
 		text-decoration: underline;
 	}
+}
+.gsuiPopup-content {
 	fieldset {
 		flex-direction: column;
 	}

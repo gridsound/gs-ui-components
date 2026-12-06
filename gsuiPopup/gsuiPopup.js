@@ -74,7 +74,7 @@ class gsuiPopup extends gsui0ne {
 	#open( type, title, msg, value ) {
 		this.#type = type;
 		this.$elements.$header.$text( title );
-		this.$elements.$msg.$text( msg || "" );
+		this.$elements.$msg.$textHTML( msg || "" );
 		this.$elements.$text.$value( arguments.length > 3 ? value : "" );
 		this.$elements.$win.$setAttr( "data-type", type );
 		this.$elements.$cnt.$query( "input,select,.gsuiPopup-ok *:first-child" ).$addAttr( "autofocus" );
