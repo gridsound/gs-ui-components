@@ -98,19 +98,21 @@ class gsuiSVGPatterns {
 			case "slices": gsuiSVGPatterns.#update2( def, id, dur, 1, ...gsuiSVGPatternsSlices.$render( data, dur ) ); break;
 			case "automation": gsuiSVGPatterns.#update2( def, id, dur * 10, 1, ...gsuiSVGPatternsAutomation.$render( data, dur ) ); break;
 			case "buffer":
-			case "bufferHD": {
-				const grp = $( $.$elem( "g", null,
-					$.$elem( "path" ),
-					$.$elem( "path" ),
-				) );
-				const polygon = $( "<polygon>" );
-				const w = type === "buffer" ? data.duration * 48 | 0 : 260;
-				const pathData = gsuiWaveform.$getPathChans( data, w, 48 );
+			case "bufferHD":
+				if ( data ) {
+					const grp = $( $.$elem( "g", null,
+						$.$elem( "path" ),
+						$.$elem( "path" ),
+					) );
+					const w = type === "buffer" ? data.duration * 48 | 0 : 260;
+					const pathData = gsuiWaveform.$getPathChans( data, w, 48 );
 
-				grp.$children().$setAttr( "d", ( _, i ) => `M${ pathData[ i ].replaceAll( ",", "L" ) }` );
-				gsuiSVGPatterns.#update2( def, id, w, 48, grp );
+					grp.$children().$setAttr( "d", ( _, i ) => `M${ pathData[ i ].replaceAll( ",", "L" ) }` );
+					gsuiSVGPatterns.#update2( def, id, w, 48, grp );
+				} else {
+					gsuiSVGPatterns.#update2( def, id, 260, 48 );
+				}
 				break;
-			}
 		}
 	}
 	static #update2( def, id, w, h, ...elems ) {
