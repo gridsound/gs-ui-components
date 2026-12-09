@@ -91,7 +91,7 @@ class gsuiBufferEditor extends gsui0ne {
 			case GSEV_BUFFEREDITOR_STOP: this.#clickStop(); break;
 			case GSEV_BUFFEREDITOR_PLAYTOGGLE: this.#clickPlay(); break;
 			case GSEV_BUFFEREDITOR_BUFFER:
-				this.#setBuffer( GSUbufferClone( val ) );
+				this.#setBuffer( gswaBufferEdit.$bufClone( val ) );
 				this.#setChanged( false );
 				break;
 		}
@@ -174,28 +174,28 @@ class gsuiBufferEditor extends gsui0ne {
 	}
 	#clickSave() {
 		if ( this.#changed ) {
-			this.$addAttr( "saving" ).$dispatch( GSEV_BUFFEREDITOR_SAVE, GSUbufferClone( this.#buf ) );
+			this.$addAttr( "saving" ).$dispatch( GSEV_BUFFEREDITOR_SAVE, gswaBufferEdit.$bufClone( this.#buf ) );
 			this.#setChanged( false );
 		}
 	}
 	#clickExtract( sel ) {
 		if ( sel ) {
-			this.$addAttr( "extracting" ).$dispatch( GSEV_BUFFEREDITOR_EXTRACT, GSUbufferClone( this.#buf, ...GSUsplitNums( sel ) ) );
+			this.$addAttr( "extracting" ).$dispatch( GSEV_BUFFEREDITOR_EXTRACT, gswaBufferEdit.$bufClone( this.#buf, ...GSUsplitNums( sel ) ) );
 		}
 	}
 	#clickSelSilent( sel ) {
 		if ( sel ) {
-			this.#setBuffer( GSUbufferSilent( this.#buf, ...GSUsplitNums( sel ) ) );
+			this.#setBuffer( gswaBufferEdit.$bufSilent( this.#buf, ...GSUsplitNums( sel ) ) );
 		}
 	}
 	#clickSelReverse( sel ) {
 		if ( sel ) {
-			this.#setBuffer( GSUbufferReverse( this.#buf, ...GSUsplitNums( sel ) ) );
+			this.#setBuffer( gswaBufferEdit.$bufReverse( this.#buf, ...GSUsplitNums( sel ) ) );
 		}
 	}
 	#clickSelCut( sel ) {
 		if ( sel ) {
-			this.#setBuffer( GSUbufferCut( this.#buf, ...GSUsplitNums( sel ) ) );
+			this.#setBuffer( gswaBufferEdit.$bufCut( this.#buf, ...GSUsplitNums( sel ) ) );
 			this.#toggleSelection( false );
 		}
 	}

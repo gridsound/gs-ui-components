@@ -150,7 +150,7 @@ class gsuiScratch extends gsui0ne {
 		this.$loading( true );
 		return fetch( elAudio.$prop( "src" ) )
 			.then( res => gswaContext.$decodeAudioData( res ) )
-			.then( buf => gswaBufferToFile.$convert( GSUbufferReverse( this.#audiobuf = buf ), "wav" ) )
+			.then( buf => gswaBufferToFile.$convert( gswaBufferEdit.$bufReverse( this.#audiobuf = buf ), "wav" ) )
 			.then( blob => {
 				this.#dur = this.#audiobuf.duration;
 				this.#audiobufURL = URL.createObjectURL( blob );
