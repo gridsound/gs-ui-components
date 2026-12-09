@@ -16,25 +16,31 @@ class gsuiBufferEditor extends gsui0ne {
 			$template: $.$elem( "gsui-be-in", null,
 				$.$elem( "gsui-buffer-view" ),
 				$.$elem( "gsui-be-head", null,
-					$.$elem( "gsui-button", { "data-prop": "exit", light: true, model: "submit", icon: "run-exit-start", "data-tooltip": GSTX.$exitEditor } ),
-					$.$elem( "gsui-be-divider" ),
-					$.$elem( "gsui-buttons", null,
-						$.$elem( "gsui-button", { "data-prop": "save", light: true, model: "submit", icon: "save", "data-tooltip": GSTX.$save, disabled: true } ),
-						$.$elem( "gsui-button", { "data-prop": "sel-extract", light: true, model: "submit", icon: "extract", "data-tooltip": GSTX.$extractAudioNewSample, disabled: true } ),
+					$.$elem( "gsui-be-head-start", null,
+						$.$elem( "gsui-button", { "data-prop": "exit", light: true, model: "submit", icon: "run-exit-start", "data-tooltip": GSTX.$exitEditor } ),
+						$.$elem( "gsui-be-divider" ),
+						$.$elem( "gsui-buttons", null,
+							$.$elem( "gsui-button", { "data-prop": "save", light: true, model: "submit", icon: "save", "data-tooltip": GSTX.$save, disabled: true } ),
+							$.$elem( "gsui-button", { "data-prop": "sel-extract", light: true, model: "submit", icon: "extract", "data-tooltip": GSTX.$extractAudioNewSample, disabled: true } ),
+						),
+						$.$elem( "gsui-be-divider" ),
+						$.$elem( "gsui-buttons", null,
+							$.$elem( "gsui-button", { "data-prop": "play", light: true, icon: "play" } ),
+							$.$elem( "gsui-button", { "data-prop": "stop", light: true, icon: "stop", disabled: true } ),
+						),
 					),
-					$.$elem( "gsui-be-divider" ),
-					$.$elem( "gsui-buttons", null,
-						$.$elem( "gsui-button", { "data-prop": "play", light: true, icon: "play" } ),
-						$.$elem( "gsui-button", { "data-prop": "stop", light: true, icon: "stop", disabled: true } ),
+					$.$elem( "gsui-be-head-end", null,
+						$.$elem( "gsui-buttons", null,
+							$.$elem( "gsui-button", { "data-prop": "sel-add", light: true, model: "danger", icon: "select-plus", "data-tooltip": GSTX.$newSelection } ),
+							$.$elem( "gsui-button", { "data-prop": "sel-cut", light: true, model: "danger", icon: "cut", "data-tooltip": GSTX.$cutSelectedAudio, disabled: true } ),
+							$.$elem( "gsui-button", { "data-prop": "sel-silent", light: true, model: "danger", icon: "volume-error", "data-tooltip": GSTX.$silentSelectedAudio, disabled: true } ),
+							$.$elem( "gsui-button", { "data-prop": "sel-reverse", light: true, model: "danger", icon: "arrows-h", "data-tooltip": GSTX.$reverseSelectedAudio, disabled: true } ),
+							$.$elem( "gsui-button", { "data-prop": "sel-fadein", light: true, model: "danger", icon: "fade-in", "data-tooltip": GSTX.$fadeInSelectedAudio, disabled: true } ),
+							$.$elem( "gsui-button", { "data-prop": "sel-fadeout", light: true, model: "danger", icon: "fade-out", "data-tooltip": GSTX.$fadeOutSelectedAudio, disabled: true } ),
+						),
+						$.$elem( "gsui-be-divider" ),
+						$.$elem( "gsui-button", { "data-prop": "fullscr", light: true, icon: "expand", "data-tooltip": GSTX.$fullscreen } ),
 					),
-					$.$elem( "gsui-buttons", null,
-						$.$elem( "gsui-button", { "data-prop": "sel-add", light: true, model: "danger", icon: "select-plus", "data-tooltip": GSTX.$newSelection } ),
-						$.$elem( "gsui-button", { "data-prop": "sel-cut", light: true, model: "danger", icon: "cut", "data-tooltip": GSTX.$cutSelectedAudio, disabled: true } ),
-						$.$elem( "gsui-button", { "data-prop": "sel-silent", light: true, model: "danger", icon: "volume-error", "data-tooltip": GSTX.$silentSelectedAudio, disabled: true } ),
-						$.$elem( "gsui-button", { "data-prop": "sel-reverse", light: true, model: "danger", icon: "arrows-h", "data-tooltip": GSTX.$reverseSelectedAudio, disabled: true } ),
-					),
-					$.$elem( "gsui-be-divider" ),
-					$.$elem( "gsui-button", { "data-prop": "fullscr", light: true, icon: "expand", "data-tooltip": GSTX.$fullscreen } ),
 				),
 			),
 			$elements: {
@@ -70,6 +76,8 @@ class gsuiBufferEditor extends gsui0ne {
 				case "sel-cut": this.#clickSelCut( sel ); break;
 				case "sel-silent": this.#clickSelSilent( sel ); break;
 				case "sel-reverse": this.#clickSelReverse( sel ); break;
+				case "sel-fadein": this.#clickSelFadeIn( sel ); break;
+				case "sel-fadeout": this.#clickSelFadeOut( sel ); break;
 				case "fullscr": this.#clickFullscreen(); break;
 			}
 		} );
@@ -191,6 +199,16 @@ class gsuiBufferEditor extends gsui0ne {
 	#clickSelReverse( sel ) {
 		if ( sel ) {
 			this.#setBuffer( gswaBufferEdit.$bufReverse( this.#buf, ...GSUsplitNums( sel ) ) );
+		}
+	}
+	#clickSelFadeIn( sel ) {
+		if ( sel ) {
+			this.#setBuffer( gswaBufferEdit.$bufFadeIn( this.#buf, ...GSUsplitNums( sel ) ) );
+		}
+	}
+	#clickSelFadeOut( sel ) {
+		if ( sel ) {
+			this.#setBuffer( gswaBufferEdit.$bufFadeOut( this.#buf, ...GSUsplitNums( sel ) ) );
 		}
 	}
 	#clickSelCut( sel ) {
