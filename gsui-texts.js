@@ -45,6 +45,8 @@ const GSTXall = GSUdeepFreeze( {
 		$cancelSelection: "Cancel selection",
 		$cutSelectedAudio: "Cut the selected audio",
 		$silentSelectedAudio: "Silent the selected audio",
+		$fadeInSelectedAudio: "Fade-in the selected audio",
+		$fadeOutSelectedAudio: "Fade-out the selected audio",
 		$reverseSelectedAudio: "Reverse the selected audio",
 		$extractAudioNewSample: "Extract the selected audio into a new sample",
 		// .....................................................................
@@ -336,6 +338,8 @@ const GSTXall = GSUdeepFreeze( {
 		$cancelSelection: "Annuler la selection",
 		$cutSelectedAudio: "Supprimer l'audio sélectionné",
 		$silentSelectedAudio: "Silencier l'audio sélectionné",
+		$fadeInSelectedAudio: "Appliquer un fade-in à l'audio sélectionné",
+		$fadeOutSelectedAudio: "Appliquer un fade-out à l'audio sélectionné",
 		$reverseSelectedAudio: "Inverser l'audio sélectionné",
 		$extractAudioNewSample: "Extraire l'audio sélectionné en un nouveau sample",
 		// .....................................................................

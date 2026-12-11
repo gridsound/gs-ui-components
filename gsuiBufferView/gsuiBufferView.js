@@ -14,9 +14,11 @@ class gsuiBufferView extends gsui0ne {
 	#selB = 1;
 	#selASave = 0;
 	#selBSave = 0;
+	#refBuf = null;
 	#ptrFn = null;
 	#ptrGap = 0;
 	#ptrList = new Map();
+	#updatePitchDeb = GSUdebounce( this.#updatePitch.bind( this ), .2 );
 
 	// .........................................................................
 	constructor() {
@@ -24,6 +26,16 @@ class gsuiBufferView extends gsui0ne {
 			$tagName: "gsui-buffer-view",
 			$template: $.$elem( "gsui-bv-in", null,
 				$.$elem( "gsui-bv-body", { "data-prop": "body-move" },
+					$.$elem( "gsui-bv-info", null,
+						$.$elem( "gsui-bv-info-dur", null,
+							$.$span( null, "dur " ),
+							$.$bold(),
+						),
+						$.$elem( "gsui-bv-info-pitch", null,
+							$.$span( null, "note" ),
+							$.$bold(),
+						),
+					),
 					$.$elem( "gsui-waveform" ),
 					$.$elem( "gsui-bv-selection", null,
 						$.$div( { "data-prop": "sel-move" } ),
@@ -53,6 +65,8 @@ class gsuiBufferView extends gsui0ne {
 				$miniWave: "gsui-bv-minimap gsui-waveform",
 				$miniSel: "gsui-bv-minimap gsui-bv-selection",
 				$miniCursor: "gsui-bv-minimap gsui-bv-cursor",
+				$durValue: "gsui-bv-info-dur b",
+				$pitchValue: "gsui-bv-info-pitch b",
 			},
 			$attributes: {
 				view: "0 1",
@@ -137,9 +151,12 @@ class gsuiBufferView extends gsui0ne {
 
 	// .........................................................................
 	#onchangeBuffer( buf ) {
+		this.#refBuf = new WeakRef( buf );
 		this.#viewBMin = 300 / ( buf.duration * buf.sampleRate * 10 );
 		this.$elements.$bodyWave.$message( GSEV_WAVEFORM_BUFFER, buf );
 		this.$elements.$miniWave.$message( GSEV_WAVEFORM_BUFFER, buf );
+		this.#updatePitch();
+		this.#updateDuration();
 	}
 	#onchangeView( view ) {
 		const [ a, b ] = GSUsplitNums( view );
@@ -179,6 +196,8 @@ class gsuiBufferView extends gsui0ne {
 				this.#updateMiniSelection();
 			}
 		}
+		this.#updateDuration();
+		this.#updatePitchDeb();
 	}
 
 	// .........................................................................
@@ -236,6 +255,20 @@ class gsuiBufferView extends gsui0ne {
 		const a = GSUmathClamp( this.#viewA + ( b - b2 ) * x, 0, 1 );
 
 		this.#setView( Math.min( a, 1 - b2 ), b2 );
+	}
+
+	// .........................................................................
+	#updatePitch() {
+		const buf = this.#refBuf?.deref();
+		const freq = gswaBufferEdit.$bufGetFreq( buf, this.#selA, this.#selB );
+
+		this.$elements.$pitchValue.$text( freq && `${ GSUaudioHzToName( freq ) } (${ GSUmathRound( freq, .01 ) } Hz)` );
+	}
+	#updateDuration() {
+		const buf = this.#refBuf?.deref();
+		const dur = buf?.duration || 0;
+
+		this.$elements.$durValue.$text( `${ GSUmathRound( this.#selB * dur, .000001 ) } sec` );
 	}
 
 	// .........................................................................
