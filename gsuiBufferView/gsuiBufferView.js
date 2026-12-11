@@ -158,8 +158,8 @@ class gsuiBufferView extends gsui0ne {
 	}
 	#onchangeSelection( sel ) {
 		if ( !sel ) {
-			this.#selA =
-			this.#selB = 0;
+			this.#selA = 0;
+			this.#selB = 1;
 			this.#updateBodySelection();
 			this.#updateMiniSelection();
 		} else {
