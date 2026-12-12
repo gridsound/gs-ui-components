@@ -21,13 +21,18 @@ gsui-buffer-view {
 		display: flex;
 		flex-direction: column;
 		padding: 6px;
+		border-bottom-right-radius: 8px;
 		white-space: pre;
 		font-size: 12px;
 		font-family: var( --gsui-font-monospace );
 		white-space: pre;
+		cursor: default;
+		background-color: #000a;
 		opacity: .5;
-		pointer-events: none;
 
+		&:hover {
+			opacity: 1;
+		}
 		span {
 			user-select: none;
 			opacity: .5;
@@ -37,7 +42,6 @@ gsui-buffer-view {
 			}
 		}
 		b {
-			cursor: text;
 			pointer-events: auto;
 		}
 		b:empty::before {
