@@ -33,20 +33,21 @@ gsui-buffer-view {
 		&:hover {
 			opacity: 1;
 		}
-		span {
-			user-select: none;
-			opacity: .5;
-
-			&::after {
-				content: " ";
-			}
-		}
-		b {
+		> * {
+			font-weight: bold;
 			pointer-events: auto;
-		}
-		b:empty::before {
-			content: "none";
-			font-style: italic;
+
+			&::before {
+				content: attr( txt ) " ";
+				font-weight: normal;
+				pointer-events: none;
+				user-select: none;
+				opacity: .5;
+			}
+			&:empty::after {
+				content: "none";
+				font-style: italic;
+			}
 		}
 	}
 
