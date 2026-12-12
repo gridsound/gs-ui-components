@@ -38,7 +38,7 @@ gsui-buffer-view {
 			pointer-events: auto;
 
 			&::before {
-				content: attr( txt ) " ";
+				content: attr( data-text ) " ";
 				font-weight: normal;
 				pointer-events: none;
 				user-select: none;
