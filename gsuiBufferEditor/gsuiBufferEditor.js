@@ -33,6 +33,7 @@ class gsuiBufferEditor extends gsui0ne {
 						$.$elem( "gsui-buttons", null,
 							$.$elem( "gsui-button", { "data-prop": "sel-add", light: true, model: "danger", icon: "select-plus", "data-tooltip": GSTX.$newSelection } ),
 							$.$elem( "gsui-button", { "data-prop": "sel-cut", light: true, model: "danger", icon: "cut", "data-tooltip": GSTX.$cutSelectedAudio, disabled: true } ),
+							$.$elem( "gsui-button", { "data-prop": "sel-norm", light: true, model: "danger", icon: "normalize-y", "data-tooltip": GSTX.$normSelectedAudio, disabled: true } ),
 							$.$elem( "gsui-button", { "data-prop": "sel-silent", light: true, model: "danger", icon: "volume-error", "data-tooltip": GSTX.$silentSelectedAudio, disabled: true } ),
 							$.$elem( "gsui-button", { "data-prop": "sel-reverse", light: true, model: "danger", icon: "arrows-h", "data-tooltip": GSTX.$reverseSelectedAudio, disabled: true } ),
 							$.$elem( "gsui-button", { "data-prop": "sel-fadein", light: true, model: "danger", icon: "fade-in", "data-tooltip": GSTX.$fadeInSelectedAudio, disabled: true } ),
@@ -74,6 +75,7 @@ class gsuiBufferEditor extends gsui0ne {
 				case "sel-extract": this.#clickExtract( sel ); break;
 				case "sel-add": this.#toggleSelection( !sel ); break;
 				case "sel-cut": this.#clickSelCut( sel ); break;
+				case "sel-norm": this.#clickSelNorm( sel ); break;
 				case "sel-silent": this.#clickSelSilent( sel ); break;
 				case "sel-reverse": this.#clickSelReverse( sel ); break;
 				case "sel-fadein": this.#clickSelFadeIn( sel ); break;
@@ -189,6 +191,11 @@ class gsuiBufferEditor extends gsui0ne {
 	#clickExtract( sel ) {
 		if ( sel ) {
 			this.$addAttr( "extracting" ).$dispatch( GSEV_BUFFEREDITOR_EXTRACT, gswaBufferEdit.$bufClone( this.#buf, ...GSUsplitNums( sel ) ) );
+		}
+	}
+	#clickSelNorm( sel ) {
+		if ( sel ) {
+			this.#setBuffer( gswaBufferEdit.$bufNormalise( this.#buf, ...GSUsplitNums( sel ) ) );
 		}
 	}
 	#clickSelSilent( sel ) {
