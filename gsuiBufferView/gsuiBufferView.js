@@ -29,6 +29,7 @@ class gsuiBufferView extends gsui0ne {
 					$.$elem( "gsui-bv-info", null,
 						$.$div( { "data-prop": "dur", "data-text": "dur " } ),
 						$.$div( { "data-prop": "pitch", "data-text": "note" } ),
+						$.$div( { "data-prop": "peak", "data-text": "peak" } ),
 					),
 					$.$elem( "gsui-waveform" ),
 					$.$elem( "gsui-bv-selection", null,
@@ -61,6 +62,7 @@ class gsuiBufferView extends gsui0ne {
 				$miniCursor: "gsui-bv-minimap gsui-bv-cursor",
 				$durValue: "[data-prop=dur]",
 				$pitchValue: "[data-prop=pitch]",
+				$peakValue: "[data-prop=peak]",
 			},
 			$attributes: {
 				view: "0 1",
@@ -255,8 +257,10 @@ class gsuiBufferView extends gsui0ne {
 	#updatePitch() {
 		const buf = this.#refBuf?.deref();
 		const freq = gswaBufferEdit.$bufGetFreq( buf, this.#selA, this.#selB );
+		const peak = gswaBufferEdit.$bufGetPeak( buf, this.#selA, this.#selB );
 
 		this.$elements.$pitchValue.$text( freq && `${ GSUaudioHzToName( freq ) } (${ GSUmathRound( freq, .01 ) } Hz)` );
+		this.$elements.$peakValue.$text( `${ GSUmathRound( peak * 100, .01 ) }%` );
 	}
 	#updateDuration() {
 		const buf = this.#refBuf?.deref();
