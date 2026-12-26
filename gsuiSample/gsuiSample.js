@@ -183,7 +183,7 @@ class gsuiSample extends gsui0ne {
 		const p = GSUmathClamp( n, 0, 1 ) * 100;
 
 		this.$elements.$cursor
-			.$left( p, "%" )
+			.$css( "translate", `${ -100 + p }% 0` )
 			.$css( "opacity", p === 0 || p === 100 ? 0 : 1 );
 	}
 

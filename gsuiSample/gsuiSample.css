@@ -3,6 +3,11 @@ gsui-sample {
 	--gsui-sample-body-bg: #223;
 	--gsui-sample-cursor-bg: #ff9;
 	--gsui-sample-slider-touch: auto;
+	--gsui-sample-cursor-img: linear-gradient( 90deg,
+		transparent,
+		transparent calc( 100% - 2px ),
+		var( --gsui-sample-cursor-bg ) 100%
+	);
 	display: block;
 	anchor-scope: --gsui-dropdown;
 	overflow: hidden;
@@ -23,6 +28,13 @@ gsui-sample {
 	&[ playing ],
 	&[ paused ] {
 		--gsui-sample-slider-touch: none;
+	}
+	&[ playing ] {
+		--gsui-sample-cursor-img: linear-gradient( 90deg,
+			transparent,
+			rgb( from var( --gsui-sample-cursor-bg ) r g b / .2 ) calc( 100% - 2px ),
+			var( --gsui-sample-cursor-bg ) 100%
+		);
 	}
 	&[ editing ] {
 		height: 300px;
@@ -111,12 +123,11 @@ gsui-sample-player {
 
 		gsui-sample-cursor {
 			position: absolute;
-			inset: 0 auto;
-			width: 2px;
-			margin-left: -1px;
-			background-color: var( --gsui-sample-cursor-bg );
+			inset: 0;
+			translate: -100% 0;
 			pointer-events: none;
 			transition: opacity .2s;
+			background-image: var( --gsui-sample-cursor-img );
 		}
 	}
 }
