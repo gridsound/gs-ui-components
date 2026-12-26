@@ -27,6 +27,7 @@ class gsuiBufferEditor extends gsui0ne {
 						$.$elem( "gsui-buttons", null,
 							$.$elem( "gsui-button", { "data-prop": "play", light: true, icon: "play" } ),
 							$.$elem( "gsui-button", { "data-prop": "stop", light: true, icon: "stop", disabled: true } ),
+							$.$elem( "gsui-button", { "data-prop": "loop", light: true, icon: "loop" } ),
 						),
 					),
 					$.$elem( "gsui-be-head-end", null,
@@ -58,6 +59,7 @@ class gsuiBufferEditor extends gsui0ne {
 			},
 			$attributes: {
 				tabindex: -1,
+				looping: true,
 			},
 		} );
 		this.$listen( {
@@ -72,6 +74,7 @@ class gsuiBufferEditor extends gsui0ne {
 				case "save": this.#clickSave(); break;
 				case "play": this.#clickPlay(); break;
 				case "stop": this.#clickStop(); break;
+				case "loop": this.#clickLoop(); break;
 				case "sel-extract": this.#clickExtract( sel ); break;
 				case "sel-add": this.#toggleSelection( !sel ); break;
 				case "sel-cut": this.#clickSelCut( sel ); break;
@@ -87,11 +90,12 @@ class gsuiBufferEditor extends gsui0ne {
 
 	// .........................................................................
 	static get observedAttributes() {
-		return [ "saving", "extracting" ];
+		return [ "saving", "extracting", "looping" ];
 		// + "playing"
 	}
 	$attributeChanged( prop, val ) {
 		switch ( prop ) {
+			case "looping": this.#bufPlayer?.$bfplLoop( val === "" ); break;
 			case "saving": this.$elements.$saveBtn.$loading( val === "" ); break;
 			case "extracting": this.$elements.$selExtrBtn.$loading( val === "" ); break;
 		}
@@ -133,7 +137,8 @@ class gsuiBufferEditor extends gsui0ne {
 		gswaBuffers.$sabSetBuffer( "bufferplayer", buf );
 		if ( !this.#bufPlayer ) {
 			this.#bufPlayer = new gswaBufferPlayer();
-			this.#bufPlayer.$bfplLoop( true );
+			this.#bufPlayer.$onended = this.#clickStop.bind( this );
+			this.#bufPlayer.$bfplLoop( this.$hasAttr( "looping" ) );
 			this.#bufPlayer.$bfplConnect( gswaContext.$getDest() );
 		}
 		this.#bufPlayer.$bfplSource( ...gswaBuffers.$sabGetBuffer( "bufferplayer" ) );
@@ -171,6 +176,9 @@ class gsuiBufferEditor extends gsui0ne {
 		this.#playing = false;
 		this.$rmAttr( "playing" );
 		this.$focus();
+	}
+	#clickLoop() {
+		this.$togAttr( "looping" );
 	}
 	#clickExit() {
 		this.$dispatch( GSEV_BUFFEREDITOR_EXIT );

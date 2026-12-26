@@ -28,10 +28,13 @@ gsui-buffer-editor {
 		height: 60%;
 		background-color: #fff3;
 	}
+	&:not( [ looping ] ) [ data-prop="loop" ] {
+		opacity: .5;
+	}
 }
 
 /* .......................................................................... */
-@container gsui-buffer-editor-query ( max-width: 408px ) {
+@container gsui-buffer-editor-query ( max-width: 460px ) {
 	gsui-be-in gsui-be-head {
 		column-gap: 0;
 	}
