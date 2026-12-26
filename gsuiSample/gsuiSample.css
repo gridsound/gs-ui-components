@@ -31,6 +31,9 @@ gsui-sample {
 			display: none;
 		}
 	}
+	&:not( [ looping ] ) [ data-prop="loop" ] {
+		opacity: .5;
+	}
 }
 gsui-sample-in {
 	display: flex;

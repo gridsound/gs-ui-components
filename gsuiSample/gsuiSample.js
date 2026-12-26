@@ -26,6 +26,7 @@ class gsuiSample extends gsui0ne {
 						$.$elem( "gsui-button", { "data-prop": "play", icon: "play", model: "submit" } ),
 						$.$elem( "gsui-button", { "data-prop": "stop", icon: "stop", model: "submit", disabled: true } ),
 					),
+					$.$elem( "gsui-button", { "data-prop": "loop", icon: "loop", light: true } ),
 					$.$elem( "gsui-sample-name", { class: "gsui-ellipsis" } ),
 					$.$elem( "gsui-sample-bpm" ),
 					$.$elem( "gsui-sample-format" ),
@@ -107,11 +108,12 @@ class gsuiSample extends gsui0ne {
 
 	// .........................................................................
 	static get observedAttributes() {
-		return [ "hash", "order", "name", "format", "size", "bpm", "duration", "editing" ];
+		return [ "hash", "order", "name", "format", "size", "bpm", "duration", "editing", "looping" ];
 		// + "playing", "paused"
 	}
 	$attributeChanged( prop, val ) {
 		switch ( prop ) {
+			case "looping": this.#bufPlayer?.$bfplLoop( val === "" ); break;
 			case "editing": this.#setEditing( val === "" ); break;
 			case "order": this.$css( "order", val ); break;
 			case "name": this.$elements.$name.$text( val ); break;
@@ -202,7 +204,8 @@ class gsuiSample extends gsui0ne {
 				gswaBuffers.$sabSetBuffer( this.$dataId(), buf );
 				if ( !this.#bufPlayer ) {
 					this.#bufPlayer = new gswaBufferPlayer();
-					this.#bufPlayer.$bfplLoop( true );
+					this.#bufPlayer.$onended = this.#audioStop.bind( this );
+					this.#bufPlayer.$bfplLoop( this.$hasAttr( "looping" ) );
 					this.#bufPlayer.$bfplConnect( gswaContext.$getDest() );
 				}
 				this.#bufPlayer.$bfplSource( ...gswaBuffers.$sabGetBuffer( this.$dataId() ) );
@@ -242,12 +245,16 @@ class gsuiSample extends gsui0ne {
 		this.$elements.$stopBtn.$disabled( true );
 		this.#bufEdit.$message( GSEV_BUFFEREDITOR_STOP );
 	}
+	#audioLoop() {
+		this.$togAttr( "looping" );
+	}
 
 	// .........................................................................
 	#onclick( e ) {
 		switch ( $.$dataProp( e.target ) ) {
 			case "play": this.#clickPlay(); break;
 			case "stop": this.#audioStop(); break;
+			case "loop": this.#audioLoop(); break;
 		}
 		this.$focus();
 	}
