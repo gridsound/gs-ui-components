@@ -28,7 +28,7 @@ gsui-buffer-editor {
 		height: 60%;
 		background-color: #fff3;
 	}
-	&:not( [ looping ] ) [ data-prop="loop" ] {
+	&:not( [ looping ] ) gsui-be-head [ data-prop="loop" ] {
 		opacity: .5;
 	}
 }

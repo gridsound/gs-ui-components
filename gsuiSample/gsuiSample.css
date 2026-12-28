@@ -43,7 +43,7 @@ gsui-sample {
 			display: none;
 		}
 	}
-	&:not( [ looping ] ) [ data-prop="loop" ] {
+	&:not( [ looping ] ) gsui-sample-head [ data-prop="loop" ] {
 		opacity: .5;
 	}
 }
